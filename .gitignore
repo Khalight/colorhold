@@ -1,0 +1,5 @@
+node_modules/
+.wrangler/
+src/game-sim.js
+# personal upload notes, not for testers
+HOW-TO-UPLOAD.md

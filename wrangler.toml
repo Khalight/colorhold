@@ -1,0 +1,31 @@
+# PROTOTYPE - NOT FOR PRODUCTION
+# Cloudflare settings for Colorhold. "name" is the first part of the free address:
+# https://<name>.<your-account-subdomain>.workers.dev
+name = "play"
+main = "src/worker.js"
+compatibility_date = "2026-06-01"
+workers_dev = true
+
+# Before every upload: build src/game-sim.js (the match rules this server runs) from public/.
+[build]
+command = "node build-sim.mjs"
+watch_dir = "public" # rebuild only when the page changes (the build writes into src/)
+
+# The game page and its settings file, copied in from prototypes/colorhold/dist by sync.sh.
+# The worker runs first for every request, so it can add the security headers.
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = true
+
+# Every room lives in one Durable Object. The free plan needs the SQLite kind.
+[[durable_objects.bindings]]
+name = "LOBBY"
+class_name = "Lobby"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Lobby"]
+
+[observability]
+enabled = false # no request logs are kept
